@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Brunch Date 💌</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;overflow:hidden;font-family:Georgia,serif;background:#fff5f7;color:#4a2930;display:flex;align-items:center;justify-content:center}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 20% 20%,#ffdce5 0 8%,transparent 9%),radial-gradient(circle at 80% 30%,#ffe8ee 0 10%,transparent 11%),radial-gradient(circle at 30% 85%,#ffe1e8 0 7%,transparent 8%),radial-gradient(circle at 90% 85%,#ffd8e2 0 9%,transparent 10%);opacity:.7;z-index:-1}
+.page{width:100%;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:25px}
+.card{width:min(500px,94vw);min-height:500px;background:rgba(255,255,255,.88);border:1px solid rgba(190,105,125,.18);border-radius:30px;box-shadow:0 25px 70px rgba(116,48,68,.18);backdrop-filter:blur(12px);padding:45px 30px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative}
+.heart{font-size:60px;animation:heartbeat 1.4s infinite;margin-bottom:25px}
+@keyframes heartbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.15)}30%{transform:scale(1)}45%{transform:scale(1.1)}}
+h1{font-size:clamp(28px,7vw,42px);line-height:1.2;margin-bottom:15px;color:#6d3544}
+.question{font-size:18px;line-height:1.6;margin-bottom:35px;color:#79515b}
+.buttons{display:flex;gap:18px;justify-content:center;align-items:center;position:relative;width:100%;min-height:65px}
+button{border:none;border-radius:999px;padding:15px 35px;font-size:17px;font-family:inherit;font-weight:bold;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#yesButton{background:#d95b79;color:#fff;box-shadow:0 8px 20px rgba(217,91,121,.3)}
+#yesButton:hover{transform:translateY(-3px) scale(1.04)}
+#noButton{background:#f2dce1;color:#754652;position:relative;z-index:10;transition:left .18s ease,top .18s ease,transform .18s ease}
+#invitation{display:none;animation:reveal .8s ease forwards}
+@keyframes reveal{from{opacity:0;transform:scale(.85) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.invitation-heart{font-size:55px;margin-bottom:12px}
+.invitation-title{font-size:clamp(25px,6vw,36px);line-height:1.25;color:#6d3544;margin-bottom:28px}
+.details{width:100%;text-align:left;background:#fff7f9;border-radius:22px;padding:24px;border:1px solid #f5d9df}
+.detail{display:flex;gap:12px;margin-bottom:18px;font-size:16px;line-height:1.45}
+.detail:last-child{margin-bottom:0}.emoji{min-width:27px;font-size:20px}.label{font-weight:bold;color:#9b4c61}
+.closing{margin-top:28px;font-size:18px;color:#79515b;font-style:italic}
+.floating-heart{position:fixed;pointer-events:none;bottom:-30px;animation:floatUp linear forwards;opacity:.7;z-index:0}
+@keyframes floatUp{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:.75}100%{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+@media(max-width:500px){.card{min-height:480px;padding:35px 22px}.buttons{gap:12px}button{padding:14px 28px}.details{padding:20px}}
+</style>
+</head>
+<body>
+<main class="page"><div class="card">
+<section id="questionScreen">
+<div class="heart">💌</div>
+<h1>Will you go on a brunch date with me?</h1>
+<p class="question">I have a very important question for you…<br>Choose wisely 😌❤️</p>
+<div class="buttons"><button id="yesButton">YES ❤️</button><button id="noButton">NO 😒</button></div>
+</section>
+<section id="invitation">
+<div class="invitation-heart">🥂❤️</div>
+<h1 class="invitation-title">You have been scheduled for a brunch date<br>with the man of your dreams…</h1>
+<div class="details">
+<div class="detail"><span class="emoji">📅</span><div><span class="label">Date:</span> Monday, August 17</div></div>
+<div class="detail"><span class="emoji">⏰</span><div><span class="label">Time:</span> 12:00pm</div></div>
+<div class="detail"><span class="emoji">📍</span><div><span class="label">Where:</span> doesn’t matter fr😒</div></div>
+<div class="detail"><span class="emoji">❤️</span><div><span class="label">With:</span> the man of your dreams ❤️</div></div>
+</div>
+<p class="closing">See you there, gorgeous. 🥂</p>
+</section>
+</div></main>
+<script>
+const yes=document.getElementById("yesButton"),no=document.getElementById("noButton");
+const q=document.getElementById("questionScreen"),inv=document.getElementById("invitation");
+function moveNo(){let w=no.offsetWidth,h=no.offsetHeight,p=20;let x=Math.max(p,Math.random()*(innerWidth-w-p)),y=Math.max(p,Math.random()*(innerHeight-h-p));no.style.position="fixed";no.style.left=x+"px";no.style.top=y+"px";no.style.transform=`rotate(${Math.random()*20-10}deg) scale(1.05)`}
+yes.onclick=()=>{q.style.display="none";inv.style.display="block";for(let i=0;i<20;i++)setTimeout(createHeart,i*80)}
+document.addEventListener("mousemove",e=>{let r=no.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;if(Math.hypot(e.clientX-x,e.clientY-y)<100)moveNo()});
+no.addEventListener("touchstart",e=>{e.preventDefault();moveNo()});
+no.addEventListener("click",e=>{e.preventDefault();moveNo()});
+function createHeart(){let h=document.createElement("div");h.className="floating-heart";h.textContent=["❤️","💕","💗","💖","💓"][Math.floor(Math.random()*5)];h.style.left=Math.random()*100+"vw";h.style.fontSize=15+Math.random()*25+"px";h.style.animationDuration=4+Math.random()*5+"s";document.body.appendChild(h);setTimeout(()=>h.remove(),9000)}
+setInterval(createHeart,1200);
+</script>
+</body>
+</html>
